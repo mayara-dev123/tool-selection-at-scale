@@ -31,7 +31,17 @@ results and prints every number quoted in the text.
 - `robustness.jsonl`, `perturbations.jsonl`: robustness results and the reworded texts
 - `security_retrieval.jsonl`, `security_selection.jsonl`, `poison_tools.jsonl`: security results and the generated malicious tools
 
-## 2. Run everything again (GPU + Ollama)
+## 2. Check duplicate-tool sensitivity (data download, no GPU)
+The check uses the sampled ToolRet data and the archived rankings:
+```bash
+pip install datasets
+python 01_prepare_data.py
+python 07_alias_sensitivity.py
+```
+The last command compares the original Recall@5 with a score that also accepts
+tool IDs whose documentation exactly matches a labeled tool.
+
+## 3. Run everything again (GPU + Ollama)
 ```bash
 pip install -r requirements.txt
 ollama pull qwen3:14b
@@ -42,6 +52,7 @@ python 02_retrieve.py           # scaling
 python 03_robustness.py         # robustness
 python 06_security.py           # security
 python 05_make_tables.py        # tables
+python 07_alias_sensitivity.py  # duplicate-tool sensitivity
 ```
 All settings (seeds, models, library sizes) are in `config.py`. LLM outputs
 are cached, and the generated texts used in the paper are released in
