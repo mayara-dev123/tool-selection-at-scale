@@ -1,0 +1,41 @@
+% BGE-selected hard-negative stress test at a fixed 100-tool pool size.
+% Requires pgfplots, xcolor, and float (already loaded by the manuscript).
+\begin{figure}[H]
+\centering
+\definecolor{stressBlue}{RGB}{103,174,227}
+\definecolor{stressPink}{RGB}{225,132,170}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.82\textwidth,
+  height=0.45\textwidth,
+  xmin=-0.55, xmax=1.55,
+  ymin=0, ymax=100,
+  xtick={0,1},
+  xticklabels={BM25,{ToolRet-trained dense}},
+  ytick={0,25,50,75,100},
+  ylabel={Mean Recall@5 (\%)},
+  bar width=22pt,
+  ymajorgrids,
+  grid style={gray!25},
+  axis on top=false,
+  tick label style={font=\small},
+  label style={font=\small},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none,
+                at={(0.5,-0.17)},anchor=north,legend columns=2},
+]
+\addplot+[fill=stressBlue,draw=none,bar shift=-12pt,forget plot]
+  coordinates {(0,75.38) (1,86.72)};
+\addplot+[fill=stressPink,draw=none,bar shift=12pt,forget plot]
+  coordinates {(0,41.32) (1,41.47)};
+\addlegendimage{legend image code/.code={\fill[stressBlue] (0.3cm,0cm) circle (2.5pt);}}
+\addlegendentry{Random distractors}
+\addlegendimage{legend image code/.code={\fill[stressPink] (0.3cm,0cm) circle (2.5pt);}}
+\addlegendentry{BGE-nearest distractors}
+\end{axis}
+\end{tikzpicture}
+\caption{BGE-selected hard-negative stress test at a fixed 100-tool pool size. Bars show mean Recall@5 on the same 1,000 ToolRet queries; random results average three draws per query. Both pools retain the labeled correct tools. Differences are reported in Table~\ref{tab:emp-hard-negatives}.}
+\label{fig:emp-hard-negatives}
+\end{figure}

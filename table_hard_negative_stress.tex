@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{BGE-selected hard-negative stress test at a fixed 100-tool pool size on the same 1,000 ToolRet queries. Every pool retains the labeled tools. Random results average three draws; BGE-nearest results use the highest-ranked non-gold tools from the off-the-shelf BGE full-library ranking. Difference is BGE-nearest minus random, in percentage points.}
+\label{tab:emp-hard-negatives}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Retriever} & \textbf{Random} & \textbf{BGE-nearest} & \textbf{Difference (points)} \\
+\midrule
+BM25 & 75.38\% & 41.32\% & $-34.06$ \\
+ToolRet-trained dense & 86.72\% & 41.47\% & $-45.25$ \\
+\bottomrule
+\end{tabular}
+\end{table}

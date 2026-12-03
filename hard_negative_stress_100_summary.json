@@ -1,0 +1,28 @@
+{
+  "queries": 1000,
+  "pool_size": 100,
+  "selector": "untrained BGE full-library query ranking",
+  "hard_pool_identical_document_queries": 11,
+  "methods": {
+    "bm25": {
+      "random_mean_recall5": 0.7538007936507936,
+      "hard_mean_recall5": 0.4132190476190476,
+      "hard_alias_mean_recall5": 0.4144190476190476,
+      "hard_minus_random": -0.340581746031746,
+      "paired_95pct_ci": [
+        -0.3664714285714283,
+        -0.3152888888888891
+      ]
+    },
+    "dense_toolret": {
+      "random_mean_recall5": 0.8672214285714286,
+      "hard_mean_recall5": 0.4146785714285714,
+      "hard_alias_mean_recall5": 0.4156785714285714,
+      "hard_minus_random": -0.45254285714285714,
+      "paired_95pct_ci": [
+        -0.48055714285714335,
+        -0.4271500000000004
+      ]
+    }
+  }
+}
