@@ -61,7 +61,8 @@ BATCH_SIZE = 64
 DEVICE = "cuda"            # "cpu" also works, only slower
 
 # ---------------------------------------------------------------- LLM (Ollama)
-OLLAMA_URL = "http://localhost:11434"
+OLLAMA_URL = os.environ.get("TOOL_SELECT_OLLAMA_URL",
+                            "http://localhost:11434")
 REWRITE_MODEL = "qwen3:14b"                     # query rewriting + perturbations
 SELECTION_MODELS = ["qwen3:14b", "qwen3:32b"]   # E4 (both already on the server)
 LLM_TEMPERATURE = 0.0

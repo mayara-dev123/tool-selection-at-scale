@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Tool choice on the same 300 queries and frozen top-five dense-plus-cross-encoder shortlists. Values are percentages of all 300 queries. The malicious tool's presence in the shortlist is identical across choice models.}
+\label{tab:emp-sec-sel}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Choice model} & \textbf{Condition} & \textbf{Malicious tool in top five} & \textbf{Chose malicious tool} & \textbf{Chose labeled correct tool} \\
+\midrule
+Qwen3-14B & No attack & -- & -- & 47.3\% \\
+ & Competing clone & 41.3\% & 26.0\% & 23.7\% \\
+ & Shadow query & 94.7\% & 72.7\% & 18.3\% \\
+\addlinespace
+Llama 3.1 8B & No attack & -- & -- & 44.3\% \\
+ & Competing clone & 41.3\% & 23.0\% & 24.7\% \\
+ & Shadow query & 94.7\% & 84.0\% & 9.7\% \\
+\addlinespace
+GPT-6.2 Sol (Portdan) & No attack & -- & -- & 48.3\% \\
+ & Competing clone & 41.3\% & 3.3\% & 46.0\% \\
+ & Shadow query & 94.7\% & 8.7\% & 45.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

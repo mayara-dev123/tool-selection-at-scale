@@ -76,5 +76,68 @@ under this condition. The compact result is written to
 `tables/hard_negative_stress_100_summary.json`, with per-query values under
 `results/hard_negative_stress_100.json` (also included in `results.zip`).
 
+## 4. Reviewer follow-up: robustness and choice across models
+
+The follow-up files are separate from the four original tables and
+`results.zip`. They address labeled Top-1 correctness after query rewording
+and final tool choice for the same 300 queries under three conditions.
+
+### Screened query rewording (GPU and Ollama)
+
+Unpack `results.zip` and restore the original `data/` and model files from the
+first run. A new `01_prepare_data.py` run is usable only when its query texts
+match the archive; the follow-up scripts check this match. On the GPU host,
+activate the experiment's Python environment, then run:
+
+```bash
+unzip -n results.zip
+python 10_semantic_screen.py --judge-model qwen3:32b \
+  --overrides semantic_overrides_56.jsonl
+python 03_robustness.py \
+  --screened-queries results/screened_query_paraphrases.jsonl
+python 12_summarize_screened.py
+```
+
+`10_semantic_screen.py` checks the saved paraphrases against an explicit
+semantic rubric and attempts to repair rejected pairs. The override file
+provides 56 curated rewrites, including 13 unresolved pairs
+from the first screen. The script writes `results/semantic_audit.jsonl` and
+only writes `results/screened_query_paraphrases.jsonl` when all 1,000 pairs
+are accepted. This screen is evidence of a documented review process, not
+proof of perfect semantic equivalence. `03_robustness.py` then writes
+`results/robustness_screened.jsonl` with clean and reworded labeled Top-1
+correctness for six retrievers. It leaves the original description-rewording
+results in `results/robustness.jsonl` unchanged.
+
+### Frozen security-choice inputs (GPU and Ollama)
+
+`11_security_choice_models.py prepare` rebuilds the original 300-query
+sample, saved malicious descriptions, and dense-plus-cross-encoder top-five
+shortlists. It checks their exposure flags against the original archive and
+freezes the 900 prompts (300 queries times no attack, clone, and shadow).
+Each choice model receives the same system message, user request, malicious
+description, and ordered candidate list. The published follow-up outputs can
+be checked without regenerating them:
+
+```bash
+unzip security_choice_followup_results.zip
+python 11_security_choice_models.py summary \
+  --models qwen3:14b llama3.1:8b gpt-6.2-sol
+```
+
+The archive contains the frozen prompts and the 900 choice records for each
+model. All records were checked against the prompt hashes and have a valid
+choice. Qwen3-14B and Llama 3.1 8B were run through Ollama with temperature
+zero and JSON mode. GPT-6.2 Sol was run through a Portdan OpenAI-compatible
+endpoint with low reasoning effort and structured JSON output; it is labeled
+by the model ID returned by that endpoint. The transport and output controls
+are not identical, so the model differences should be interpreted as results
+for these specified configurations. No API key is included in the archive.
+
+To repeat the API choice run from the frozen inputs, set `OPENAI_BASE_URL`
+and `OPENAI_API_KEY` in your shell, then run
+`python 13_security_choice_openai.py --model gpt-6.2-sol`. The script resumes
+from completed records and does not regenerate attacks or shortlists.
+
 ## License
 MIT
