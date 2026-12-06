@@ -115,6 +115,10 @@ correctness, and the four correctness transitions without rerunning the
 models, unpack the archive and run `python 12_summarize_screened.py`. The
 transition counts distinguish a changed Top-1 ID that remains labeled
 correct from one that becomes incorrect.
+For the original tool-description rewording results, run
+`python 14_summarize_description_top1.py`; it derives labeled Top-1 correctness
+from the archived per-query Recall@1 values in `results.zip` without rerunning
+retrieval.
 
 ### Frozen security-choice inputs (GPU and Ollama)
 
