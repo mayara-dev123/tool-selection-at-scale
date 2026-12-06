@@ -20,8 +20,10 @@ def main():
     if failures:
         raise ValueError(f"{len(failures)} ranking rows had a failed LLM "
                          "query expansion; rerun before reporting 1,000 pairs")
-    print("method | n | clean Top-1 | reworded Top-1 | changed Top-1 | "
-          "correct-to-wrong | wrong-to-correct | paired 95% CI for change")
+    print("method | n | clean Recall@5 | reworded Recall@5 | clean Top-1 | "
+          "reworded Top-1 | changed Top-1 | correct-to-correct | "
+          "correct-to-wrong | wrong-to-correct | wrong-to-wrong | "
+          "paired 95% CI for Top-1 correctness change")
     for method in methods:
         rows = [r for r in results if r["method"] == method]
         if (len({r["qid"] for r in rows}) != C.N_QUERIES or
@@ -33,15 +35,27 @@ def main():
         clean = sum(r["clean_top1_correct"] for r in rows)
         after = sum(r["pert_top1_correct"] for r in rows)
         flips = sum(r["top1_flip"] for r in rows)
+        clean_recall = sum(r["clean_recall@5"] for r in rows)
+        after_recall = sum(r["pert_recall@5"] for r in rows)
+        good_good = sum(r["top1_flip"] == 1 and
+                        r["clean_top1_correct"] == 1 and
+                        r["pert_top1_correct"] == 1 for r in rows)
         good_bad = sum(r["clean_top1_correct"] == 1 and
                        r["pert_top1_correct"] == 0 for r in rows)
         bad_good = sum(r["clean_top1_correct"] == 0 and
                        r["pert_top1_correct"] == 1 for r in rows)
+        bad_bad = sum(r["top1_flip"] == 1 and
+                      r["clean_top1_correct"] == 0 and
+                      r["pert_top1_correct"] == 0 for r in rows)
+        if good_good + good_bad + bad_good + bad_bad != flips:
+            raise ValueError(f"Top-1 transition counts disagree for {method}")
         changes = [r["pert_top1_correct"] - r["clean_top1_correct"]
                    for r in rows]
         _, lo, hi = bootstrap_ci(changes)
-        print(f"{method} | {n} | {100*clean/n:.1f}% | {100*after/n:.1f}% | "
-              f"{100*flips/n:.1f}% | {good_bad} | {bad_good} | "
+        print(f"{method} | {n} | {100*clean_recall/n:.1f}% | "
+              f"{100*after_recall/n:.1f}% | {100*clean/n:.1f}% | "
+              f"{100*after/n:.1f}% | {100*flips/n:.1f}% | {good_good} | "
+              f"{good_bad} | {bad_good} | {bad_bad} | "
               f"[{100*lo:.1f}, {100*hi:.1f}] percentage points")
 
 

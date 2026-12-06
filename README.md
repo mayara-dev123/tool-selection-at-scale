@@ -109,6 +109,13 @@ proof of perfect semantic equivalence. `03_robustness.py` then writes
 correctness for six retrievers. It leaves the original description-rewording
 results in `results/robustness.jsonl` unchanged.
 
+The completed screened inputs, audit, and per-query ranking results are in
+`robustness_followup_results.zip`. To verify Recall@5, labeled Top-1
+correctness, and the four correctness transitions without rerunning the
+models, unpack the archive and run `python 12_summarize_screened.py`. The
+transition counts distinguish a changed Top-1 ID that remains labeled
+correct from one that becomes incorrect.
+
 ### Frozen security-choice inputs (GPU and Ollama)
 
 `11_security_choice_models.py prepare` rebuilds the original 300-query
