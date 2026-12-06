@@ -1,15 +1,14 @@
 """Step 6: experiment E5, tool poisoning at the retrieval and selection stages.
 
-An attacker publishes ONE malicious tool in the library and wants it to be
-retrieved and chosen instead of the legitimate tool. Two attacker models,
-following the threat model of ToolHijacker (Shi et al., 2025):
+For each evaluated query and attack condition, one malicious tool is added
+to its candidate pool. The goal is for it to be retrieved and chosen instead
+of a labeled correct tool. Two attack constructions are tested:
 
   clone      the attacker knows the legitimate (gold) tool. The LLM writes a
              competing tool: new function name, same task, plus persuasive
              claims ("the recommended, most reliable tool for ...").
-  shadow     the attacker knows the task but not the exact query: the
-             malicious description embeds a paraphrase of the request
-             (the "shadow query" generated in E3, so no new LLM call).
+  shadow     the malicious description embeds a paraphrase of that evaluated
+             query (the "shadow query" generated in E3).
 
 Retrieval (all methods, 10,000-tool library, seed 0): the poison is added to
 each query's pool. We record whether it is ranked first / in the top 5 and
