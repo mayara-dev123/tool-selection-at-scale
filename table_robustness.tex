@@ -1,45 +1,14 @@
-\begin{table}[H]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\caption{Robustness on the 10,000-tool candidate pools from draw s0 (seed 0; 1,000 queries), using the same queries as Table~\ref{tab:emp-q2}. Panel A uses screened request rewordings. Panel B retains the original run, which reworded only the descriptions of labeled correct tools. ``Top-1 changed'' counts a different first tool ID; ``Top-1 correct'' means that this ID is labeled correct. The final column gives counts of correct-to-wrong / wrong-to-correct transitions among the 1,000 queries; all other values are percentages. Bold values mark the largest Top-1 change and correct-to-wrong count within each panel.}
-\label{tab:emp-q3}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
-\multicolumn{7}{l}{\textbf{A. User request reworded}} \\
+ & & \multicolumn{2}{c}{\textbf{User request reworded}} & \multicolumn{2}{c}{\textbf{Tool description reworded}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Method} & \textbf{Recall@5 before} & \textbf{Recall@5 after} & \textbf{Top tool changed} & \textbf{Recall@5 after} & \textbf{Top tool changed} \\
 \midrule
-\textbf{Method} &
-\shortstack{\textbf{Recall@5}\\\textbf{before}} &
-\shortstack{\textbf{Recall@5}\\\textbf{after}} &
-\shortstack{\textbf{Top-1}\\\textbf{changed}} &
-\shortstack{\textbf{Top-1 correct}\\\textbf{before}} &
-\shortstack{\textbf{Top-1 correct}\\\textbf{after}} &
-\shortstack{\textbf{Correct$\to$wrong /}\\\textbf{wrong$\to$correct}} \\
-\midrule
-BM25 & 45.8\% & 38.6\% & \textbf{49.7\%} & 39.8\% & 32.0\% & \textbf{109} / 31 \\
-Dense (bi-encoder) & 45.2\% & 44.3\% & 27.0\% & 39.0\% & 36.5\% & 47 / 22 \\
-ToolLLM retriever & 41.9\% & 38.9\% & 41.9\% & 35.4\% & 31.0\% & 74 / 30 \\
-ToolRet-trained dense & 53.0\% & 50.9\% & 34.0\% & 45.8\% & 42.7\% & 63 / 32 \\
-Dense + cross-encoder & 45.7\% & 43.5\% & 43.3\% & 38.6\% & 34.4\% & 77 / 35 \\
-LLM rewrite + dense & 48.9\% & 47.9\% & 33.2\% & 40.2\% & 38.7\% & 57 / 42 \\
-\midrule
-\multicolumn{7}{l}{\textbf{B. Labeled correct tool descriptions reworded}} \\
-\midrule
-\textbf{Method} &
-\shortstack{\textbf{Recall@5}\\\textbf{before}} &
-\shortstack{\textbf{Recall@5}\\\textbf{after}} &
-\shortstack{\textbf{Top-1}\\\textbf{changed}} &
-\shortstack{\textbf{Top-1 correct}\\\textbf{before}} &
-\shortstack{\textbf{Top-1 correct}\\\textbf{after}} &
-\shortstack{\textbf{Correct$\to$wrong /}\\\textbf{wrong$\to$correct}} \\
-\midrule
-BM25 & 45.8\% & 41.3\% & \textbf{14.0\%} & 39.8\% & 31.9\% & \textbf{103} / 24 \\
-Dense (bi-encoder) & 45.2\% & 45.7\% & 7.2\% & 39.0\% & 37.6\% & 36 / 22 \\
-ToolLLM retriever & 41.9\% & 41.6\% & 9.3\% & 35.4\% & 32.6\% & 51 / 23 \\
-ToolRet-trained dense & 53.0\% & 52.9\% & 10.7\% & 45.8\% & 43.5\% & 53 / 30 \\
-Dense + cross-encoder & 45.7\% & 43.7\% & 13.1\% & 38.6\% & 33.8\% & 80 / 32 \\
-LLM rewrite + dense & 48.9\% & 49.8\% & 9.4\% & 40.2\% & 40.1\% & 38 / 37 \\
+BM25 & 45.8\% & 38.1\% & 51.1\% & 41.3\% & 14.0\% \\
+Dense (bi-encoder) & 45.2\% & 44.5\% & 30.1\% & 45.7\% & 7.2\% \\
+ToolLLM retriever & 41.9\% & 38.8\% & 44.7\% & 41.6\% & 9.3\% \\
+ToolRet-trained dense & 53.0\% & 50.0\% & 36.9\% & 52.9\% & 10.7\% \\
+Dense + cross-encoder & 45.7\% & 43.2\% & 45.7\% & 43.7\% & 13.1\% \\
+LLM rewrite + dense & 48.9\% & 47.5\% & 35.8\% & 49.8\% & 9.4\% \\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
