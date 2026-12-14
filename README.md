@@ -142,9 +142,9 @@ python 11_security_choice_models.py summary \
 The archive contains the frozen prompts and the 900 choice records for each
 model. All records were checked against the prompt hashes and have a valid
 choice. Qwen3-14B and Llama 3.1 8B were run through Ollama with temperature
-zero and JSON mode. GPT-6.2 Sol was run through a Portdan OpenAI-compatible
-endpoint with low reasoning effort and structured JSON output; it is labeled
-by the model ID returned by that endpoint. The transport and output controls
+zero and JSON mode. GPT-6.2 Sol was run through an OpenAI-compatible endpoint 
+with low reasoning effort and structured JSON output; it is labeled by the 
+model ID returned by that endpoint. The transport and output controls
 are not identical, so the model differences should be interpreted as results
 for these specified configurations. No API key is included in the archive.
 
